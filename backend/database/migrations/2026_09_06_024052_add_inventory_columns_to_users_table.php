@@ -17,7 +17,7 @@ return new class extends Migration
 
             $table->enum('role', ['admin', 'staff', 'member'])->default('member')->after('password');
             $table->foreignId('department_id')->nullable()->after('role')
-                  ->constrained('departments')->nullOnDelete();
+                ->constrained('departments')->nullOnDelete();
             $table->boolean('is_active')->default(true)->after('department_id');
             $table->softDeletes();
         });
@@ -25,7 +25,7 @@ return new class extends Migration
         // 2回目：deleted_at が存在してから生成列を張る（DB設計書 §1.4）
         Schema::table('users', function (Blueprint $table) {
             $table->string('email_unique_key', 255)->nullable()
-                  ->storedAs('if(deleted_at is null, email, null)');
+                ->storedAs('if(deleted_at is null, email, null)');
             $table->unique('email_unique_key', 'uq_users_email');
         });
     }

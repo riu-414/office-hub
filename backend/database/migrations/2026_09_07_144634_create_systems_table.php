@@ -24,7 +24,7 @@ return new class extends Migration
 
             // `key` は MySQL の予約語。storedAs の中は生の SQL として解釈されるためバッククォートで囲む
             $table->string('key_unique_key', 50)->nullable()
-                  ->storedAs('if(deleted_at is null, `key`, null)');
+                ->storedAs('if(deleted_at is null, `key`, null)');
             $table->unique('key_unique_key', 'uq_systems_key');
         });
     }

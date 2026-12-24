@@ -3,12 +3,11 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Resources\UserResource;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
-
 
 class AuthController extends Controller
 {
@@ -50,5 +49,4 @@ class AuthController extends Controller
             $request->user()->load('department', 'systemRoles.system')
         );
     }
-
 }

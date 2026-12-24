@@ -1,8 +1,7 @@
 <?php
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthController;
+use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
     // ログインAPIは5回/分のリクエスト制限をかけています

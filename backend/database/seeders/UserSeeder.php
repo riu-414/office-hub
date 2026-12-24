@@ -2,12 +2,11 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Department;
 use App\Models\System;
-use App\Models\User;
 use App\Models\SystemUserRole;
+use App\Models\User;
+use Illuminate\Database\Seeder;
 
 class UserSeeder extends Seeder
 {
@@ -21,39 +20,39 @@ class UserSeeder extends Seeder
 
         $rows = [
             [
-                'name'            => '基盤 管理者',
-                'email'           => 'admin@example.com',
-                'department'      => '総務部',
+                'name' => '基盤 管理者',
+                'email' => 'admin@example.com',
+                'department' => '総務部',
                 'is_system_admin' => true,
-                'role'            => null,
+                'role' => null,
             ],
             [
-                'name'            => '在庫 管理者',
-                'email'           => 'inventory-admin@example.com',
-                'department'      => '総務部',
+                'name' => '在庫 管理者',
+                'email' => 'inventory-admin@example.com',
+                'department' => '総務部',
                 'is_system_admin' => false,
-                'role'            => 'admin',
+                'role' => 'admin',
             ],
             [
-                'name'            => '在庫 担当',
-                'email'           => 'staff@example.com',
-                'department'      => '営業部',
+                'name' => '在庫 担当',
+                'email' => 'staff@example.com',
+                'department' => '営業部',
                 'is_system_admin' => false,
-                'role'            => 'staff',
+                'role' => 'staff',
             ],
             [
-                'name'            => '一般 社員',
-                'email'           => 'member@example.com',
-                'department'      => '開発部',
+                'name' => '一般 社員',
+                'email' => 'member@example.com',
+                'department' => '開発部',
                 'is_system_admin' => false,
-                'role'            => 'member',
+                'role' => 'member',
             ],
             [
-                'name'            => '権限なし',
-                'email'           => 'noaccess@example.com',
-                'department'      => '開発部',
+                'name' => '権限なし',
+                'email' => 'noaccess@example.com',
+                'department' => '開発部',
                 'is_system_admin' => false,
-                'role'            => null,
+                'role' => null,
             ],
         ];
 

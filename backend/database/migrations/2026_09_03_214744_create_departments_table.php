@@ -21,7 +21,7 @@ return new class extends Migration
             // 「有効な行だけ」に一意性を効かせる（DB設計書 §1.4）。
             // 生成列は deleted_at を参照するため、softDeletes() より後に定義する。
             $table->string('name_unique_key', 100)->nullable()
-                  ->storedAs('if(deleted_at is null, name, null)');
+                ->storedAs('if(deleted_at is null, name, null)');
             $table->unique('name_unique_key', 'uq_departments_name');
         });
     }
