@@ -11,6 +11,7 @@ class System extends Model
     use SoftDeletes;
 
     protected $fillable = ['key', 'name', 'description', 'icon', 'display_order', 'is_active'];
+
     protected function casts(): array
     {
         return [
